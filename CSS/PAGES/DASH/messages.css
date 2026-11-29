@@ -1,0 +1,56 @@
+/* =========================================
+   Layout за страницата Съобщения
+   ========================================= */
+
+/* Уверен flex родител (в случай че styles.css липсва или е различен) */
+#page-layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+/* mainSection като flex child, който запълва останалото пространство */
+#mainSection.messages-page-layout {
+    flex: 1;
+    min-width: 0;        /* спира overflow-а вляво/дясно */
+    min-height: 0;       /* КРИТИЧНО: позволява на grid-а да скролира */
+    height: calc(100vh - 70px);
+
+    display: grid;
+    grid-template-columns: 260px minmax(320px, 1fr) minmax(360px, 1fr);
+    grid-template-rows: 1fr;   /* един ред, който се разпъва */
+    gap: 0;
+    background: #fff;
+    overflow: hidden;
+}
+
+/* Всяка колона е отделен scrollable контейнер */
+.messages-folders-col,
+.messages-list-col,
+.messages-viewer-col {
+    min-height: 0;       /* пак критично за вложен scroll */
+    height: 100%;
+    overflow-y: auto;
+    border-right: 1px solid #e9ecef;
+}
+
+.messages-viewer-col {
+    border-right: none;
+    background: #f8f9fa;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    #mainSection.messages-page-layout {
+        grid-template-columns: 220px 1fr;
+    }
+    .messages-viewer-col { display: none; }
+    #mainSection.messages-page-layout.viewer-active .messages-list-col { display: none; }
+    #mainSection.messages-page-layout.viewer-active .messages-viewer-col { display: block; }
+}
+
+@media (max-width: 768px) {
+    #mainSection.messages-page-layout {
+        grid-template-columns: 1fr;
+    }
+    .messages-folders-col { display: none; }
+}

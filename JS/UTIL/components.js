@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         { selector: '#navbar-employee-placeholder', path: '/HTML/COMPONENTS/navbar-registered.html' },
         { selector: '#sidebarEmployee-placeholder', path: '/HTML/COMPONENTS/sidebarEmployee.html' },
 
-        //Dashboard components
+        // Dashboard components
         { selector: '#dashboard-trustScore-placeholder', path: '/HTML/COMPONENTS/DASH/trustScoreModule.html' },
         { selector: '#monthlyStatus-placeholder', path: '/HTML/COMPONENTS/DASH/monthlyStatus.html' },
         { selector: '#trustScoreChart-placeholder', path: '/HTML/COMPONENTS/DASH/trustScoreChart.html' },
@@ -60,11 +60,42 @@ document.addEventListener('DOMContentLoaded', async () => {
         { selector: '#recentRatings-placeholder', path: '/HTML/COMPONENTS/DASH/recentRatings.html' },
         { selector: '#tipsRow-placeholder', path: '/HTML/COMPONENTS/DASH/tipsRow.html' },
 
-        //faq
-        { selector: '#faq-placeholder', path: '/HTML/COMPONENTS/faqComponent.html' },
+        // НОВ КОМПОНЕНТ: Минали договори
+        { selector: '#pastContracts-placeholder', path: '/HTML/COMPONENTS/DASH/pastContracts.html' },
+      { selector: '#pastContractsModal-placeholder', path: '/HTML/COMPONENTS/DASH/pastContractsModal.html' },
+      { selector: '#pastContractsList-placeholder', path: '/HTML/COMPONENTS/DASH/pastContractsList.html' },
 
-        //registration select
-        { selector: '#regselection-placeholder', path: '/HTML/COMPONENTS/registerSelectionPage.html' }
 
+        // FAQ
+      { selector: '#faq-placeholder', path: '/HTML/COMPONENTS/faqComponent.html' },
+
+      //Съобщения
+      { selector: '#messagesFolders-placeholder', path: '/HTML/COMPONENTS/MESSAGES/messagesFolders.html' },
+      { selector: '#messagesList-placeholder', path: '/HTML/COMPONENTS/MESSAGES/messagesList.html' },
+      { selector: '#messageViewer-placeholder', path: '/HTML/COMPONENTS/MESSAGES/messageViewer.html' },
+
+        // Регистрация
+      { selector: '#regselection-placeholder', path: '/HTML/COMPONENTS/registerSelectionPage.html' },
+      { selector: '#trustScoreChanges-placeholder', path: '/HTML/COMPONENTS/DASH/trustScoreChanges.html' },
+      { selector: '#trustScoreChangesOverlay-placeholder', path: '/HTML/COMPONENTS/DASH/trustScoreChangesOverlay.html' }
     ]);
+
+    // 2. СЕГА HTML-ът е наличен, затова инициализираме JS логиката
+    if (typeof PastContractsModalComponent !== 'undefined') {
+        window.PastContractsModal = new PastContractsModalComponent();
+        console.log('[PastContractsModal] Успешно инициализиран след зареждане на компонентите.');
+    }
+
+    // ОПЦИОНАЛНО: Автоматично свързване на бутона от картата с модала
+        // Тъй като HTML-ът се зарежда асинхронно, това трябва да стане СЛЕД loadAll
+        setTimeout(() => {
+            const viewBtn = document.querySelector('#pastContracts-placeholder .btn-view-contracts');
+            // Увери се, че бутонът в pastContracts.html има този клас или ID
+
+            if (viewBtn && window.PastContractsModal) {
+                viewBtn.addEventListener('click', () => {
+                    window.PastContractsModal.open();
+                });
+            }
+        }, 100); // Малък таймаут, за да сме сигурни, че DOM-ът е готов
 });

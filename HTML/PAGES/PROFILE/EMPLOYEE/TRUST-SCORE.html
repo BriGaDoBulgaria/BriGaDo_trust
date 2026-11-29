@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriGaDo TRUST - Моите договори</title>
+
+    <!-- Основни стилове -->
+    <link rel="stylesheet" href="/CSS/PAGES/styles.css">
+    <link rel="stylesheet" href="/CSS/PAGES/DASH/trust-score.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/NAVBARS/navbar-registered.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/NAVBARS/sidebar-registered.css">
+
+    <!-- Стилове за dashboard и компоненти -->
+    <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/dashboard-general.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/currentEmployer.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/pastContracts.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/pastContractsModal.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/pastContractsList.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/trustScoreModule.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/criteriaScores.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/recentRatings.css">
+
+    <!-- НОВО: Стилове за промените в Trust Score -->
+    <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/trustScoreChanges.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/trustScoreChangesOverlay.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <!-- Навбар -->
+    <div id="navbar-employee-placeholder"></div>
+
+    <div id="page-layout">
+        <!-- Sidebar -->
+        <div id="sidebarEmployee-placeholder"></div>
+
+        <div id="mainSection">
+            <div id="dashboard-trustScore-placeholder"></div>
+            <div id="criteriaScores-placeholder"></div>
+            <div id="recentRatings-placeholder"></div>
+
+            <!-- НОВО: Пълна ширина таблица с промени -->
+            <div id="trustScoreChanges-placeholder" class="full-width-grid-item"></div>
+        </div>
+    </div>
+
+    <!-- НОВО: Overlay placeholder (извън layout-a) -->
+    <div id="trustScoreChangesOverlay-placeholder"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Component Loader -->
+    <script src="/JS/UTIL/components.js"></script>
+
+    <!-- НОВО: JS файлове за новите компоненти -->
+    <script src="/JS/FRONTEND/COMPONENTS/trustScoreChanges.js"></script>
+    <script src="/JS/FRONTEND/COMPONENTS/trustScoreChangesOverlay.js"></script>
+
+    <!-- Инициализация -->
+    <script>
+        setTimeout(() => {
+            if (typeof TrustChangesComponent !== 'undefined') {
+                window.TrustChanges = new TrustChangesComponent();
+                console.log('[TrustChanges] Успешно инициализиран.');
+            } else {
+                console.error('[TrustChanges] Класът не е намерен.');
+            }
+
+            if (typeof TrustChangesOverlayComponent !== 'undefined') {
+                window.TrustChangesOverlay = new TrustChangesOverlayComponent();
+                console.log('[TrustOverlay] Успешно инициализиран.');
+            } else {
+                console.error('[TrustOverlay] Класът не е намерен.');
+            }
+        }, 100);
+    </script>
+</body>
+</html>

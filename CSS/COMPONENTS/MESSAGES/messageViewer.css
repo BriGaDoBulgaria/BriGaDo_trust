@@ -1,0 +1,41 @@
+.message-viewer {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #f8f9fa;
+}
+
+.viewer-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.viewer-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.viewer-header {
+    background: #fff;
+}
+
+.viewer-body {
+    flex: 1;
+    overflow-y: auto;
+    background: #fff;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.viewer-footer {
+    background: #fff;
+}
+
+.viewer-body p {
+    margin-bottom: 1rem;
+}

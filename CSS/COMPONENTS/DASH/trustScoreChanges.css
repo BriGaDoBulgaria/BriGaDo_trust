@@ -1,0 +1,30 @@
+.trust-changes-module { width: 100%; }
+
+.trust-changes-table { width: 100% !important; table-layout: auto; }
+
+.trust-changes-table th,
+.trust-changes-table td { vertical-align: middle; padding: 1rem 0.75rem; }
+
+/* Въздух в краищата, за да не залепват за ръба */
+.trust-changes-table th:first-child,
+.trust-changes-table td:first-child { padding-left: 1.5rem; }
+.trust-changes-table th:last-child,
+.trust-changes-table td:last-child { padding-right: 1.5rem; }
+
+.trust-changes-type {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.type-positive { background: #dcfce7; color: #166534; }
+.type-negative { background: #fee2e2; color: #991b1b; }
+.type-neutral  { background: #e2e8f0; color: #475569; }
+
+.trust-change-value { font-family: 'Courier New', monospace; font-weight: 700; font-size: 1rem; }
+.change-up   { color: #16a34a; }
+.change-down { color: #dc2626; }
+
+.trust-changes-kind { font-weight: 600; color: #0f172a; }
+.trust-changes-reason { color: #475569; font-size: 0.9rem; }

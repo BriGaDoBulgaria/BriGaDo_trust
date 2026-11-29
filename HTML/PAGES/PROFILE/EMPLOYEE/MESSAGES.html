@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriGaDo TRUST - Съобщения</title>
+    <link rel="stylesheet" href="/CSS/PAGES/DASH/messages.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/NAVBARS/navbar-registered.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/NAVBARS/sidebar-registered.css">
+    <link rel="stylesheet" href="/CSS/PAGES/styles.css">
+
+    <!-- Компоненти за съобщения -->
+    <link rel="stylesheet" href="/CSS/COMPONENTS/MESSAGES/messagesFolders.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/MESSAGES/messagesList.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/MESSAGES/messageViewer.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div id="navbar-employee-placeholder"></div>
+
+    <div id="page-layout">
+        <div id="sidebarEmployee-placeholder"></div>
+
+        <div id="mainSection" class="messages-page-layout">
+            <!-- Лява колона: Папки -->
+            <div class="messages-folders-col">
+                <div id="messagesFolders-placeholder"></div>
+            </div>
+
+            <!-- Средна колона: Списък със съобщения -->
+            <div class="messages-list-col">
+                <div id="messagesList-placeholder"></div>
+            </div>
+
+            <!-- Дясна колона: Преглед на съобщение -->
+            <div class="messages-viewer-col">
+                <div id="messageViewer-placeholder"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/JS/UTIL/components.js"></script>
+    <script src="/JS/FRONTEND/COMPONENTS/messagesComponent.js"></script>
+
+    <script>
+        setTimeout(() => {
+            if (typeof MessagesComponent !== 'undefined') {
+                window.MessagesApp = new MessagesComponent();
+                console.log('[MessagesComponent] Успешно инициализиран.');
+            } else {
+                console.error('[MessagesComponent] Класът не е намерен.');
+            }
+        }, 100);
+    </script>
+</body>
+</html>

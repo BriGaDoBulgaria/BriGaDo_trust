@@ -1,0 +1,181 @@
+/* ===== Карта ===== */
+.past-contracts-card {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    width: 100%;
+    margin-bottom: 20px;
+    height: 350px ;
+}
+
+/* ===== Header ===== */
+.past-contracts-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.past-contracts-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #154d29;
+}
+
+.past-contracts-count {
+    font-size: 0.85rem;
+    color: #6c757d;
+    background: #f8f9fa;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+/* ===== Списък ===== */
+.past-contracts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ===== Елемент ===== */
+.past-contract-item {
+    display: grid;
+    grid-template-columns: 50px 1fr auto auto auto;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.past-contract-item:hover {
+    background: #f1f3f5;
+}
+
+/* ===== Лого ===== */
+.past-contract-logo img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* ===== Информация ===== */
+.past-contract-info h6 {
+    margin: 0 0 4px 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.past-contract-info p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+/* ===== Дати ===== */
+.past-contract-dates {
+    font-size: 0.85rem;
+    color: #495057;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.date-label {
+    font-weight: 600;
+    color: #6c757d;
+    font-size: 0.75rem;
+}
+
+/* ===== Статус ===== */
+.status-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.status-badge.completed {
+    background: #e9ecef;
+    color: #495057;
+}
+
+.status-badge.active {
+    background: #e6f2eb;
+    color: #154d29;
+}
+
+/* ===== Бутон ===== */
+.past-contract-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: #495057;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.past-contract-btn:hover {
+    border-color: #154d29;
+    color: #154d29;
+    background: #ffffff;
+}
+
+/* ===== Респонсив ===== */
+@media (max-width: 1250px) {
+    .past-contract-item {
+        grid-template-columns: 50px 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 10px;
+    }
+
+    .past-contract-logo {
+        grid-row: 1 / 3;
+    }
+
+    .past-contract-info {
+        grid-column: 2;
+    }
+
+    .past-contract-dates {
+        grid-column: 2;
+        grid-row: 2;
+        flex-direction: row;
+        gap: 5px;
+    }
+
+    .past-contract-status {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .past-contract-btn {
+        grid-column: 1 / -1;
+        justify-content: center;
+        margin-top: 5px;
+    }
+
+    .past-contracts-card {
+        background: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+        padding: 20px;
+        width: 100%;
+        margin-bottom: 10px;
+        height: 500px;
+    }
+
+}

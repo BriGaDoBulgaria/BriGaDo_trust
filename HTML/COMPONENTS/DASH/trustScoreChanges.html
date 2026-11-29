@@ -1,0 +1,32 @@
+<div class="trust-changes-module card border-0 rounded-4 p-0 overflow-hidden">
+    <div class="card-header bg-white border-bottom-0 pt-4 pb-0 px-4 d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold text-success mb-0">Скорошни промени по Trust Score</h5>
+        <button class="btn btn-link text-success fw-semibold text-decoration-none p-0 trust-changes-open-all"
+                data-overlay="trust-changes">
+            Виж всички <i class="bi bi-arrow-right"></i>
+        </button>
+    </div>
+
+    <div class="card-body p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 trust-changes-table">
+                <thead class="bg-light text-muted small text-uppercase">
+                    <tr>
+                        <th class="border-0 rounded-start-3">Вид</th>
+                        <th class="border-0">Причина</th>
+                        <th class="border-0">Тип</th>
+                        <th class="border-0 text-end pe-3 rounded-end-3">Промяна</th>
+                    </tr>
+                </thead>
+                <tbody id="trustChangesTableBody">
+                    <tr>
+                        <td colspan="4" class="text-center py-5 text-muted">
+                            <div class="spinner-border spinner-border-sm text-success me-2" role="status"></div>
+                            Зареждане...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

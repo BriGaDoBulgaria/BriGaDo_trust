@@ -1,0 +1,54 @@
+.messages-folders {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+}
+
+.folders-header {
+    background: #f8f9fa;
+}
+
+.folders-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.folder-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    width: 100%;
+    text-align: left;
+    font-size: 0.9rem;
+    color: #475569;
+    transition: all 0.15s ease;
+}
+
+.folder-item:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.folder-item.active {
+    background: #dcfce7;
+    color: #154d29;
+    font-weight: 600;
+}
+
+.folder-item i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.folder-item .badge {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+}

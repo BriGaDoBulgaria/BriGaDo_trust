@@ -1,0 +1,75 @@
+/* CSS/PAGES/DASH/contracts.css */
+
+/* =========================================
+   Глобален Layout за страницата "Договори"
+   ========================================= */
+
+#mainSection {
+    /* Уверяваме се, че основният контейнер използва пълната ширина */
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Горният ред с двете карти */
+.dashboard-top-row {
+    margin-bottom: 2rem;
+    /* g-3 в HTML осигурява разстоянието между картите */
+}
+
+/* Долният ред със списъка - ЗАЕМА ЦЯЛАТА ШИРИНА */
+.full-width-list-container {
+    width: 100%;
+    /* Премахваме всякакви странични отстъпи, които Bootstrap може да добави */
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* =========================================
+   Стилове за Таблицата (Глобални корекции)
+   ========================================= */
+
+/* Караме таблицата да се разтегне докрай */
+.past-contracts-table {
+    width: 100% !important;
+    table-layout: auto; /* Позволява динамично разпределение на колоните */
+    margin-bottom: 0 !important;
+}
+
+/* Корекция на клетките, за да изглеждат добре без padding на контейнера */
+.past-contracts-table th,
+.past-contracts-table td {
+    vertical-align: middle;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+/* Първата и последната колона имат малко въздух, за да не залепват за ръба на екрана */
+.past-contracts-table th:first-child,
+.past-contracts-table td:first-child {
+    padding-left: 1.5rem;
+}
+
+.past-contracts-table th:last-child,
+.past-contracts-table td:last-child {
+    padding-right: 1.5rem;
+    text-align: right;
+}
+
+/* =========================================
+   Адаптивност (Mobile)
+   ========================================= */
+@media (max-width: 992px) {
+    /* На таблет/мобилен, горните карти стават една под друга */
+    .dashboard-top-row .col-lg-6 {
+        margin-bottom: 1rem;
+    }
+
+    /* Таблицата остава full-width, но може да се нуждае от scroll */
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}

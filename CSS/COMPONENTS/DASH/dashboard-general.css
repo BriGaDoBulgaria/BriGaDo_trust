@@ -1,0 +1,5 @@
+/* Целият layout под навбара */
+#page-layout {
+    display: flex;
+    min-height: calc(100vh - 70px); /* 70px = височината на навбара */
+}

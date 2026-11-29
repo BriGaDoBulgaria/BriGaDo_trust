@@ -1,0 +1,30 @@
+<div class="trust-changes-overlay" id="trustChangesOverlay" aria-hidden="true">
+    <div class="tco-topbar">
+        <div>
+            <h4 class="fw-bold text-success mb-0">Всички промени по Trust Score</h4>
+            <small class="text-muted">Пълна история на промените</small>
+        </div>
+        <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-overlay-close="trust-changes">
+            <i class="bi bi-x-lg"></i> Затвори
+        </button>
+    </div>
+
+    <div class="tco-scroll">
+        <div class="tco-inner">
+            <table class="table table-hover align-middle mb-0 trust-changes-table">
+                <thead class="bg-light text-muted small text-uppercase">
+                    <tr>
+                        <th class="border-0">Дата</th>
+                        <th class="border-0">Вид</th>
+                        <th class="border-0">Причина</th>
+                        <th class="border-0">Тип</th>
+                        <th class="border-0 text-end pe-3">Промяна</th>
+                    </tr>
+                </thead>
+                <tbody id="trustChangesOverlayBody">
+                    <tr><td colspan="5" class="text-center py-5 text-muted">Зареждане...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

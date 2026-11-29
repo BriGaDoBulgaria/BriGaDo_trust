@@ -142,6 +142,13 @@
 }
 
 /* ===== Адаптивност ===== */
+@media (max-width: 1250px) and (min-width: 950px) {
+    .current-employer-card {
+        min-height: 500px !important;
+    }
+}
+
+
 @media (max-width: 400px) {
     .current-employer-footer {
         flex-direction: column;

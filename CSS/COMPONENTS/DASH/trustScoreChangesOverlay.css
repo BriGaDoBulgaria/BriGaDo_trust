@@ -1,0 +1,56 @@
+.trust-changes-overlay {
+    /* Променлива за страничния въздух – настрой я на едно място */
+    --tco-side-pad: 6rem;
+
+    position: fixed; inset: 0;
+    background: #f8fafc;
+    z-index: 2050;
+    display: flex; flex-direction: column;
+    opacity: 0; visibility: hidden;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+.trust-changes-overlay.is-open { opacity: 1; visibility: visible; }
+
+/* Topbar – използва същия страничен отстъп като inner-а */
+.tco-topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem var(--tco-side-pad);
+    background: #fff;
+    border-bottom: 1px solid #e9ecef;
+    position: sticky; top: 0; z-index: 2;
+}
+
+.tco-scroll { flex: 1; overflow-y: auto; }
+
+/* Inner – ПРЕМАХВАМ max-width центрирането, за да няма разминаване
+   и ползвам същия --tco-side-pad за хармония с topbar-а */
+.tco-inner {
+    padding: 2rem var(--tco-side-pad);
+    border-radius: 10px;
+}
+
+td,th {
+    border-radius: 10px;
+}
+
+/* Клетките вече нямат нужда от "изкуствен" въздух, защото контейнерът го дава */
+.trust-changes-overlay .trust-changes-table th:first-child,
+.trust-changes-overlay .trust-changes-table td:first-child { padding-left: 10px; }
+.trust-changes-overlay .trust-changes-table th:last-child,
+.trust-changes-overlay .trust-changes-table td:last-child { padding-right: 10px; }
+
+body.tco-lock { overflow: hidden; }
+
+/* Responsive – свиваме въздуха на по-малки екрани */
+@media (max-width: 1200px) {
+    .trust-changes-overlay { --tco-side-pad: 3rem; }
+}
+@media (max-width: 768px) {
+    .trust-changes-overlay { --tco-side-pad: 1.25rem; }
+    .tco-topbar { padding: 1rem 1.25rem; }
+    .tco-inner  { padding: 1.25rem 1.25rem; }
+}
+
+.trust-changes-table{
+    border-radius: 10px !important;
+}

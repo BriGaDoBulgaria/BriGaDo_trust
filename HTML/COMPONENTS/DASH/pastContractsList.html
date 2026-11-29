@@ -1,0 +1,38 @@
+<!-- HTML/COMPONENTS/DASH/pastContractsList.html -->
+
+<div class="past-contracts-list-module card border-0 shadow-sm rounded-4 p-0 overflow-hidden">
+    <!-- Header -->
+    <div class="card-header bg-white border-bottom-0 pt-4 pb-0 px-4 d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold text-success mb-0">История на договорите</h5>
+        <span class="badge bg-light text-success border border-success-subtle rounded-pill px-3 py-2 fw-normal">
+            Общо: <span id="totalPastContractsCount">0</span>
+        </span>
+    </div>
+
+    <!-- Content -->
+    <div class="card-body p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 past-contracts-table">
+                <thead class="bg-light text-muted small text-uppercase">
+                    <tr>
+                        <th scope="col" class="ps-3 border-0 rounded-start-3">Компания</th>
+                        <th scope="col" class="border-0">Начало</th>
+                        <th scope="col" class="border-0">Край</th>
+                        <th scope="col" class="border-0">Заплащане</th>
+                        <th scope="col" class="border-0">Статус</th>
+                        <th scope="col" class="border-0 text-end pe-3 rounded-end-3">Оценка</th>
+                    </tr>
+                </thead>
+                <tbody id="pastContractsTableBody">
+                    <!-- Редовете ще бъдат генерирани от JS -->
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <div class="spinner-border spinner-border-sm text-success me-2" role="status"></div>
+                            Зареждане на историята...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

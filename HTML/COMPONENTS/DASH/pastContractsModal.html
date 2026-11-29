@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+</style>
+</head>
+<body>
+    <!-- HTML/COMPONENTS/DASH/pastContractsModal.html -->
+
+<div class="modal fade" id="pastContractsModal" tabindex="-1" aria-labelledby="pastContractsModalLabel" aria-hidden="true">
+<div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal-content past-contracts-modal">
+<!-- Modal Header -->
+<div class="modal-header border-0 pb-0">
+<h5 class="modal-title past-contracts-modal-title" id="pastContractsModalLabel">Минали договори</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<!-- Modal Body -->
+<div class="modal-body pt-3">
+<!-- Count Badge -->
+<div class="d-flex justify-content-end mb-4">
+<span class="past-contracts-count-badge">3 записа</span>
+</div>
+
+<!-- Contracts List Container -->
+<div id="pastContractsListContainer" class="past-contracts-list-container">
+<!-- Items will be injected here by JS -->
+<div class="text-center py-5">
+<div class="spinner-border text-success" role="status">
+    <span class="visually-hidden">Loading...</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<script>

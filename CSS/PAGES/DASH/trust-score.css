@@ -1,0 +1,34 @@
+#page-layout {
+    display: flex;
+    min-height: calc(100vh - 70px); /* 70px = височината на навбара */
+}
+
+#mainSection {
+    flex: 1;
+    padding: 17px;
+    background-color: #f5f5f5;
+    overflow-y: auto;
+
+    /* Grid layout */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 равни колони */
+    gap: 20px; /* отстояние между всички елементи */
+    align-content: start; /* редовете да са в началото, не разтегнати */
+}
+
+
+/* Накарай елемента да заеме всички 3 колони в Grid-а */
+.full-width-grid-item {
+    grid-column: 1 / -1; /* От първата до последната колона */
+}
+
+/* Адаптивност за мобилни устройства */
+@media (max-width: 992px) {
+    #mainSection {
+        grid-template-columns: 1fr; /* Една колона на таблет/мобилен */
+    }
+
+    .full-width-grid-item {
+        grid-column: 1; /* Вече не е нужно span, защото има само 1 колона */
+    }
+}

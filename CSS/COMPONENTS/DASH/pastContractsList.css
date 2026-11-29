@@ -1,0 +1,87 @@
+/* CSS/COMPONENTS/DASH/pastContractsList.css */
+
+.past-contracts-list-module {
+    width: 100%;
+    margin-top: 10px; /* Отстояние от горните карти */
+}
+
+.past-contracts-table th {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.past-contracts-table td {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    vertical-align: middle;
+    color: #334155;
+    font-size: 0.95rem;
+}
+
+/* Company Cell Styling */
+.company-cell-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.company-logo-mini {
+    width: 36px;
+    height: 36px;
+    background-color: #f1f5f9;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #154d29;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.company-name-text {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* Status Badges */
+.status-badge-row {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-completed {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+.status-active {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+/* Star Rating */
+.star-rating {
+    color: #fbbf24; /* Amber/Yellow for stars */
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 2px;
+}
+
+.star-empty {
+    color: #e2e8f0; /* Light gray for empty stars */
+}
+
+/* Salary formatting */
+.salary-text {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 600;
+    color: #154d29;
+}
