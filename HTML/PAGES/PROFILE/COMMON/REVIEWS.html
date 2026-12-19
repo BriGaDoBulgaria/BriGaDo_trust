@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriGaDo TRUST</title> - Нова рецензия</title>
+
+    <link rel="stylesheet" href="/CSS/PAGES/styles.css">
+    <link rel="stylesheet" href="/CSS/PAGES/DASH/review.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/NAVBARS/navbar-registered.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/NAVBARS/sidebar-registered.css">
+
+    <!-- Компонентни стилове -->
+    <link rel="stylesheet" href="/CSS/COMPONENTS/FORMS/reviewForms.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/FORMS/reviewEmployeeForm.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div id="navbar-registered-placeholder"></div>
+
+    <div id="page-layout">
+        <!-- Sidebar (зарежда се според ролята) -->
+        <div id="sidebar-placeholder"></div>
+
+        <div id="mainSection" class="review-page-container">
+            <div class="review-common-wrapper">
+                <!-- Превключвател за вида рецензия -->
+                <div class="review-type-switcher mb-3" role="tablist">
+                    <button type="button" class="review-type-tab active" id="tabReviewEmployer" data-target="reviewEmployerPane">
+                        <i class="bi bi-building me-2"></i> Рецензия за работодател
+                    </button>
+                    <button type="button" class="review-type-tab" id="tabReviewEmployee" data-target="reviewEmployeePane">
+                        <i class="bi bi-person-badge me-2"></i> Рецензия за служител
+                    </button>
+                </div>
+
+                <!-- Панел: рецензия към работодател (служител/агенция оценява работодател) -->
+                <div id="reviewEmployerPane" class="review-pane active">
+                    <div id="reviewForm-placeholder"></div>
+                </div>
+
+                <!-- Панел: рецензия към служител (работодател оценява служител) -->
+                <div id="reviewEmployeePane" class="review-pane">
+                    <div id="reviewEmployeeForm-placeholder"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/JS/UTIL/components.js"></script>
+    <script src="/JS/UTIL/roleHelper.js"></script>
+    <script src="/JS/FRONTEND/COMPONENTS/reviewFormComponent.js"></script>
+    <script src="/JS/FRONTEND/COMPONENTS/reviewEmployeeFormComponent.js"></script>
+
+    <script>
+        setTimeout(() => {
+            if (typeof ReviewFormComponent !== 'undefined') {
+                window.ReviewForm = new ReviewFormComponent();
+                console.log('[ReviewForm] Успешно инициализиран.');
+            } else {
+                console.error('[ReviewForm] Класът не е намерен.');
+            }
+
+            if (typeof ReviewEmployeeFormComponent !== 'undefined') {
+                window.ReviewEmployeeForm = new ReviewEmployeeFormComponent();
+                window.ReviewEmployeeForm.init();
+                console.log('[ReviewEmployeeForm] Успешно инициализиран.');
+            } else {
+                console.error('[ReviewEmployeeForm] Класът не е намерен.');
+            }
+
+            setupReviewTypeSwitcher();
+        }, 100);
+
+        function setupReviewTypeSwitcher() {
+            const tabs = document.querySelectorAll('.review-type-tab');
+
+            // По подразбиране отвори панела според ролята
+            const role = typeof RoleHelper !== 'undefined' ? RoleHelper.getRole() : 'employee';
+            const defaultTarget = role === 'employer' ? 'reviewEmployeePane' : 'reviewEmployerPane';
+            activateTabFor(defaultTarget);
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    activateTabFor(tab.dataset.target);
+                });
+            });
+
+            function activateTabFor(targetId) {
+                tabs.forEach(t => t.classList.toggle('active', t.dataset.target === targetId));
+                document.querySelectorAll('.review-pane').forEach(pane => {
+                    pane.classList.toggle('active', pane.id === targetId);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

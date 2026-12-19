@@ -1,0 +1,59 @@
+<div class="employees-table-wrapper">
+    <!-- Header с търсене и филтри -->
+    <div class="employees-table-header">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h4 class="fw-bold text-success mb-0">Служители</h4>
+            <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2" id="employeesCount">0</span>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                        <i class="bi bi-search text-muted"></i>
+                    </span>
+                    <input type="text" class="form-control border-start-0" placeholder="Търси по име..." id="employeeSearchInput">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="statusFilter">
+                    <option value="all">Всички статуси</option>
+                    <option value="active">Активен</option>
+                    <option value="inactive">Неактивен</option>
+                    <option value="terminated">Прекратен</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="sortBy">
+                    <option value="name">Сортирай по име</option>
+                    <option value="salary">Сортирай по заплата</option>
+                    <option value="trustScore">Сортирай по Trust Score</option>
+                    <option value="startDate">Сортирай по дата</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таблица -->
+    <div class="employees-table-body">
+        <table class="table table-hover align-middle mb-0 employees-table">
+            <thead class="bg-light sticky-top">
+                <tr>
+                    <th class="border-0">Служител</th>
+                    <th class="border-0">Заплата</th>
+                    <th class="border-0">Начало на договор</th>
+                    <th class="border-0">Статус</th>
+                    <th class="border-0 text-end">Trust Score</th>
+                </tr>
+            </thead>
+            <tbody id="employeesTableBody">
+                <tr>
+                    <td colspan="5" class="text-center py-5 text-muted">
+                        <div class="spinner-border spinner-border-sm text-success" role="status"></div>
+                        <div class="mt-2 small">Зареждане...</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -94,7 +94,9 @@
         flex-direction: column;  /* sidebar-ът вече не е до mainSection */
     }
 
-    #sidebarEmployee-placeholder {
+    #sidebarEmployee-placeholder,
+    #sidebarEmployer-placeholder,
+    #sidebar-placeholder {
         width: 100%;             /* заема цялата ширина */
         height: 0;               /* не заема вертикално място, защото е fixed */
         overflow: visible;       /* но вътрешният fixed елемент се вижда */
@@ -104,7 +106,7 @@
     /* Скриваме вертикалния sidebar */
     .sidebar-wrap {
         position: fixed;
-        bottom: 0;
+        bottom: 0px;
         left: 0;
         right: 0;
         top: auto;

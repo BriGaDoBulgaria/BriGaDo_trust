@@ -1,0 +1,194 @@
+/* =========================================
+   Стилове за таблицата със служители
+   ========================================= */
+
+.employees-table-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+}
+
+.employees-table-header {
+    flex-shrink: 0;
+    padding: 1.5rem 2rem; /* Увеличен padding отстрани */
+    background: #fff;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.employees-table-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 2rem; /* Добавен padding отстрани */
+}
+
+.employees-table {
+    width: 100% !important;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.employees-table th {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    padding: 1rem 1.5rem;
+    background: #f8fafc;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.employees-table td {
+    padding: 1rem 1.5rem;
+    vertical-align: middle;
+    color: #334155;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Employee Cell */
+.employee-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.employee-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #154d29;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.employee-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.employee-name {
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 2px;
+}
+
+.employee-position {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Salary */
+.salary-text {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: #154d29;
+}
+
+/* Status Chips - Дълги кръгли правоъгълници */
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: 20px; /* Заоблени краища */
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.status-chip:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.status-inactive {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.status-terminated {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* Trust Score */
+.trust-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.trust-score-value {
+    font-family: 'Courier New', monospace;
+}
+
+.trust-score-bar {
+    width: 60px;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.trust-score-fill {
+    height: 100%;
+    background: #154d29;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .employees-table-header {
+        padding: 1rem;
+    }
+
+    .employees-table-body {
+        padding: 0.5rem 1rem; /* По-малко padding на мобилни */
+    }
+
+    .employees-table th,
+    .employees-table td {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .employee-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
+    }
+
+    .employee-position {
+        display: none;
+    }
+
+    .trust-score-bar {
+        display: none;
+    }
+
+    .status-chip {
+        padding: 4px 12px; /* По-малък chip на мобилни */
+        font-size: 0.75rem;
+    }
+}

@@ -1,0 +1,125 @@
+<div class="review-employee-card card border-0 shadow-sm rounded-4">
+    <!-- Header -->
+    <div class="card-header bg-white border-bottom-0 pt-4 px-4 pb-0">
+        <div class="d-flex align-items-start justify-content-between gap-3">
+            <div>
+                <h4 class="fw-bold text-success mb-1">Нова рецензия за работник</h4>
+                <p class="text-muted small mb-0">Попълнете детайлите за вашата рецензия към служител.</p>
+            </div>
+            <a href="/HTML/PAGES/PROFILE/EMPLOYER/EMPLOYEES-TABLE.html"
+               class="btn btn-sm btn-outline-secondary rounded-pill px-3 flex-shrink-0">
+                <i class="bi bi-arrow-left me-1"></i> Назад
+            </a>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        <form id="reviewEmployeeForm" novalidate>
+
+            <!-- 1. Служител -->
+            <div class="mb-4">
+                <label for="employeeSelect" class="form-label fw-semibold">
+                    Служител <span class="text-danger">*</span>
+                </label>
+                <select class="form-select form-select-lg" id="employeeSelect" required>
+                    <option value="" disabled selected>Изберете служител...</option>
+                    <!-- Попълва се от JS -->
+                </select>
+                <div class="invalid-feedback">Моля, изберете служител.</div>
+                <div id="employeePreview" class="employee-preview mt-2 d-none"></div>
+            </div>
+
+            <!-- 2. Вид на рецензията -->
+            <div class="mb-4">
+                <label for="reviewType" class="form-label fw-semibold">
+                    Вид на рецензията <span class="text-danger">*</span>
+                </label>
+                <select class="form-select" id="reviewType" required>
+                    <option value="" disabled selected>Изберете вид...</option>
+                    <option value="positive">Положителна оценка</option>
+                    <option value="negative">Негативна оценка / Оплакване</option>
+                    <option value="correction">Искане за корекция</option>
+                    <option value="suggestion">Предложение за подобрение</option>
+                </select>
+                <div class="invalid-feedback">Моля, изберете вид на рецензията.</div>
+            </div>
+
+            <!-- 3. Оценка -->
+            <div class="mb-4">
+                <label class="form-label fw-semibold">
+                    Оценка <span class="text-danger">*</span>
+                </label>
+                <div class="rating-select" id="ratingSelect" role="radiogroup" aria-label="Оценка от 1 до 5">
+                    <button type="button" class="rating-star" data-value="1" aria-label="1 звезда">
+                        <i class="bi bi-star-fill"></i>
+                    </button>
+                    <button type="button" class="rating-star" data-value="2" aria-label="2 звезди">
+                        <i class="bi bi-star-fill"></i>
+                    </button>
+                    <button type="button" class="rating-star" data-value="3" aria-label="3 звезди">
+                        <i class="bi bi-star-fill"></i>
+                    </button>
+                    <button type="button" class="rating-star" data-value="4" aria-label="4 звезди">
+                        <i class="bi bi-star-fill"></i>
+                    </button>
+                    <button type="button" class="rating-star" data-value="5" aria-label="5 звезди">
+                        <i class="bi bi-star-fill"></i>
+                    </button>
+                    <span class="rating-label ms-2 text-muted small" id="ratingLabel">Изберете оценка</span>
+                </div>
+                <input type="hidden" id="reviewRating" value="" required>
+                <div class="invalid-feedback d-block d-none" id="ratingFeedback">Моля, изберете оценка.</div>
+            </div>
+
+            <!-- 4. Причина -->
+            <div class="mb-4">
+                <label for="reviewReason" class="form-label fw-semibold">
+                    Причина <span class="text-danger">*</span>
+                </label>
+                <input type="text" class="form-control" id="reviewReason"
+                       placeholder="Напр. Отлична работа по проект, Закъснения..." required maxlength="100">
+                <div class="form-text text-muted">Кратко описание на причината (макс. 100 символа).</div>
+                <div class="invalid-feedback">Моля, въведете причина.</div>
+            </div>
+
+            <!-- 5. Обяснение -->
+            <div class="mb-4">
+                <label for="reviewExplanation" class="form-label fw-semibold">
+                    Подробно обяснение <span class="text-danger">*</span>
+                </label>
+                <textarea class="form-control" id="reviewExplanation" rows="5"
+                          placeholder="Опишете подробно ситуацията, фактите и вашите очаквания..." required></textarea>
+                <div class="invalid-feedback">Моля, въведете обяснение.</div>
+            </div>
+
+            <!-- 6. Прикачени файлове -->
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Прикачени файлове (по желание)</label>
+
+                <div class="upload-zone border-2 border-dashed rounded-3 p-4 text-center" id="dropZone">
+                    <i class="bi bi-cloud-arrow-up fs-1 text-success mb-2 d-block"></i>
+                    <p class="mb-1 fw-medium">Плъзни файлове тук или <span class="text-success fw-bold">кликнете за избор</span></p</option>>
+                    <p class="small text-muted mb-0">Поддържани формати: JPG, PNG, PDF</p>
+                    <input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.pdf" class="d-none">
+                </div>
+
+                <div id="attachedFilesList" class="mt-3 d-flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Бутони -->
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top gap-2 flex-wrap">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" id="saveDraftBtn">
+                    <i class="bi bi-save me-2"></i> Запази чернова
+                </button>
+                <button type="submit" class="btn btn-success rounded-pill</option> px-5 fw-semibold" id="submitReviewBtn">
+                    Изпрати рецензия <i class="bi bi-send ms-2"></i>
+                </button>
+            </div>
+
+            <p class="small text-muted text-center mt-3 mb-0">
+                <i class="bi bi-info-circle me-1"></i>
+                Рецензията се пази локално в браузъра (демо режим).
+            </p>
+        </form>
+    </div>
+</div>

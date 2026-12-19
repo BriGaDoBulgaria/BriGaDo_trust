@@ -1,0 +1,110 @@
+<!-- ===== Header / посрещане ===== -->
+<div class="emp-dash-header">
+    <div>
+        <h4 class="fw-bold text-success mb-1" id="empDashGreeting">Здравейте, „Бригадо Трейд“ ООД</h4>
+        <p class="text-muted small mb-0" id="empDashDate">Днес е </p>
+    </div>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+        <a href="/HTML/PAGES/PROFILE/EMPLOYER/WORKPLACES.html" class="btn btn-outline-success rounded-pill px-3">
+            <i class="bi bi-briefcase me-1"></i> Работни места
+        </a>
+        <a href="/HTML/PAGES/PROFILE/EMPLOYER/EMPLOYEES-TABLE.html" class="btn btn-success rounded-pill px-3 fw-semibold">
+            <i class="bi bi-people me-1"></i> Служители
+        </a>
+    </div>
+</div>
+
+<!-- ===== Статистически карти ===== -->
+<div class="emp-stat-grid" id="empStatGrid">
+    <div class="emp-stat-card" data-stat="employees">
+        <div class="emp-stat-icon"><i class="bi bi-people-fill"></i></div>
+        <div>
+            <div class="emp-stat-value" id="statEmployees">—</div>
+            <div class="emp-stat-label">Служители</div>
+            <div class="emp-stat-sub" id="statEmployeesSub"></div>
+        </div>
+    </div>
+    <div class="emp-stat-card" data-stat="workplaces">
+        <div class="emp-stat-icon"><i class="bi bi-briefcase-fill"></i></div>
+        <div>
+            <div class="emp-stat-value" id="statWorkplaces">—</div>
+            <div class="emp-stat-label">Работни места</div>
+            <div class="emp-stat-sub" id="statWorkplacesSub"></div>
+        </div>
+    </div>
+    <div class="emp-stat-card" data-stat="openings">
+        <div class="emp-stat-icon"><i class="bi bi-unlock-fill"></i></div>
+        <div>
+            <div class="emp-stat-value" id="statOpenings">—</div>
+            <div class="emp-stat-label">Свободни позиции</div>
+            <div class="emp-stat-sub" id="statOpeningsSub"></div>
+        </div>
+    </div>
+    <div class="emp-stat-card" data-stat="score">
+        <div class="emp-stat-icon"><i class="bi bi-star-fill"></i></div>
+        <div>
+            <div class="emp-stat-value" id="statScore">—</div>
+            <div class="emp-stat-label">Trust Score</div>
+            <div class="emp-stat-sub" id="statScoreSub"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Trust Score + график ===== -->
+<div class="emp-panel emp-panel-chart">
+    <div class="emp-panel-header">
+        <h5 class="emp-panel-title">Развитие на Trust Score</h5>
+        <span class="emp-panel-badge" id="empScoreBadge">—</span>
+    </div>
+    <div class="emp-chart-wrapper">
+        <canvas id="EmployerTrustScoreChart"></canvas>
+    </div>
+</div>
+
+<!-- ===== Последни рецензии ===== -->
+<div class="emp-panel emp-panel-reviews">
+    <div class="emp-panel-header">
+        <h5 class="emp-panel-title">Последни рецензии</h5>
+        <a href="/HTML/PAGES/PROFILE/COMMON/REVIEWS.html" class="emp-panel-link">
+            Нова рецензия <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+    <div class="emp-reviews-list" id="empRecentReviews">
+        <div class="text-center py-4 text-muted small">
+            <div class="spinner-border spinner-border-sm text-success" role="status"></div>
+            <div class="mt-2">Зареждане...</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Статус на работните места ===== -->
+<div class="emp-panel emp-panel-workplaces">
+    <div class="emp-panel-header">
+        <h5 class="emp-panel-title">Работни места по статус</h5>
+        <a href="/HTML/PAGES/PROFILE/EMPLOYER/WORKPLACES.html" class="emp-panel-link">
+            Виж всички <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+    <div class="emp-workplace-status-list" id="empWorkplaceStatusList">
+        <div class="text-center py-4 text-muted small">
+            <div class="spinner-border spinner-border-sm text-success" role="status"></div>
+            <div class="mt-2">Зареждане...</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Служители по статус ===== -->
+<div class="emp-panel emp-panel-employees">
+    <div class="emp-panel-header">
+        <h5 class="emp-panel-title">Служители по статус</h5>
+        <a href="/HTML/PAGES/PROFILE/EMPLOYER/EMPLOYEES-TABLE.html" class="emp-panel-link">
+            Виж всички <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+    <div class="emp-workplace-status-list" id="empEmployeeStatusList">
+        <div class="text-center py-4 text-muted small">
+            <div class="spinner-border spinner-border-sm text-success" role="status"></div>
+            <div class="mt-2">Зареждане...</div>
+        </div>
+    </div>
+</div>

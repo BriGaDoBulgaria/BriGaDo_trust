@@ -1,0 +1,161 @@
+<div class="workplaces-wrapper">
+    <!-- Header с търсене и филтри -->
+    <div class="workplaces-header">
+        <div class="d-flex align-items-center justify-content-between mb-3 gap-3 flex-wrap">
+            <div>
+                <h4 class="fw-bold text-success mb-0">Работни места</h4>
+                <p class="text-muted small mb-0">Управлявайте позициите във вашата компания.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2" id="workplacesCount">0</span>
+                <button type="button" class="btn btn-success rounded-pill px-4 fw-semibold" id="addWorkplaceBtn">
+                    <i class="bi bi-plus-lg me-1"></i> Добави работно място
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                        <i class="bi bi-search text-muted"></i>
+                    </span>
+                    <input type="text" class="form-control border-start-0" placeholder="Търси по позиция или отдел..." id="workplaceSearchInput">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="workplaceStatusFilter">
+                    <option value="all">Всички статуси</option>
+                    <option value="free">Свободно</option>
+                    <option value="occupied">Заето</option>
+                    <option value="inactive">Неактивно</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="workplaceSortBy">
+                    <option value="title">Сортирай по позиция</option>
+                    <option value="department">Сортирай по отдел</option>
+                    <option value="salary">Сортирай по заплата</option>
+                    <option value="openings">Сортирай по брой свободни</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таблица -->
+    <div class="workplaces-body">
+        <table class="table table-hover align-middle mb-0 workplaces-table">
+            <thead class="bg-light sticky-top">
+                <tr>
+                    <th class="border-0">Позиция</th>
+                    <th class="border-0">Отдел</th>
+                    <th class="border-0">Заплата</th>
+                    <th class="border-0">Свободни / Общо</th>
+                    <th class="border-0">Статус</th>
+                    <th class="border-0 text-end">Действия</th>
+                </tr>
+            </thead>
+            <tbody id="workplacesTableBody">
+                <tr>
+                    <td colspan="6" class="text-center py-5 text-muted">
+                        <div class="spinner-border spinner-border-sm text-success" role="status"></div>
+                        <div class="mt-2 small">Зареждане...</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Модал за добавяне / редактиране -->
+<div class="modal fade" id="workplaceModal" tabindex="-1" aria-labelledby="workplaceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content workplace-modal">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-success" id="workplaceModalLabel">Добави работно място</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Затвори"></button>
+            </div>
+            <div class="modal-body pt-3">
+                <form id="workplaceForm" novalidate>
+                    <input type="hidden" id="workplaceId">
+
+                    <div class="mb-3">
+                        <label for="workplaceTitle" class="form-label fw-semibold">
+                            Позиция <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="workplaceTitle" required maxlength="80"
+                               placeholder="Напр. Складов служител">
+                        <div class="invalid-feedback">Моля, въведете позиция.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="workplaceDepartment" class="form-label fw-semibold">Отдел</label>
+                        <input type="text" class="form-control" id="workplaceDepartment" maxlength="60"
+                               placeholder="Напр. Логистика">
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="workplaceSalary" class="form-label fw-semibold">
+                                Заплата (лв.) <span class="text-danger">*</span>
+                            </label>
+                            <input type="number" class="form-control" id="workplaceSalary" required min="0" step="10"
+                                   placeholder="Напр. 1200">
+                            <div class="invalid-feedback">Въведете валидна заплата.</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="workplacePositions" class="form-label fw-semibold">
+                                Общо бройки <span class="text-danger">*</span>
+                            </label>
+                            <input type="number" class="form-control" id="workplacePositions" required min="1" step="1" value="1">
+                            <div class="invalid-feedback">Мин. 1.</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="workplaceOpenings" class="form-label fw-semibold">Свободни</label>
+                            <input type="number" class="form-control" id="workplaceOpenings" min="0" step="1" value="1">
+                            <div class="invalid-feedback">Не може повече от общо.</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="workplaceStatus" class="form-label fw-semibold">Статус <span class="text-danger">*</span></label>
+                        <select class="form-select" id="workplaceStatus" required>
+                            <option value="free">Свободно</option>
+                            <option value="occupied">Заето</option>
+                            <option value="inactive">Неактивно</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="workplaceNotes" class="form-label fw-semibold">Бележки (по желание)</label>
+                        <textarea class="form-control" id="workplaceNotes" rows="2" maxlength="300"
+                                  placeholder="Кратко описание, изисквания и т.н."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Отказ</button>
+                <button type="submit" form="workplaceForm" class="btn btn-success rounded-pill px-4 fw-semibold" id="saveWorkplaceBtn">
+                    Запази
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модал за потвърждение при изтриване -->
+<div class="modal fade" id="deleteWorkplaceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content workplace-modal">
+            <div class="modal-body text-center p-4">
+                <i class="bi bi-exclamation-triangle-fill text-danger fs-1 mb-2 d-block"></i>
+                <h6 class="fw-bold mb-2">Премахване на работно място</h6>
+                <p class="text-muted small mb-0" id="deleteWorkplaceText">Сигурни ли сте, че искате да премахнете това работно място?</p>
+            </div>
+            <div class="modal-footer border-0 pt-0 d-flex justify-content-center gap-2">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Отказ</button>
+                <button type="button" class="btn btn-danger rounded-pill px-4 fw-semibold" id="confirmDeleteWorkplaceBtn">Премахни</button>
+            </div>
+        </div>
+    </div>
+</div>

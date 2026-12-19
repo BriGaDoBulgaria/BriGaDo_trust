@@ -1,0 +1,157 @@
+/* =========================================
+   Стилове за формата за рецензия на работник
+   ========================================= */
+
+.review-employee-card {
+    background: #fff;
+}
+
+/* --- Преглед на избрания служител --- */
+.employee-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.employee-preview .employee-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #154d29;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.employee-preview .employee-preview-name {
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.employee-preview .employee-preview-position {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.employee-preview .employee-preview-score {
+    margin-left: auto;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* --- Звезди за оценка --- */
+.rating-select {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.rating-star {
+    border: none;
+    background: transparent;
+    padding: 2px 4px;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: #cbd5e1; /* неактивна звезда */
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.rating-star:hover {
+    transform: scale(1.12);
+}
+
+.rating-star.active {
+    color: #f59e0b; /* активна звезда */
+}
+
+.rating-star:focus-visible {
+    outline: 2px solid #154d29;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.rating-label {
+    font-weight: 500;
+}
+
+/* --- Upload зона --- */
+.upload-zone {
+    border-style: dashed !important;
+    border-color: #cbd5e1 !important;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+    border-color: #154d29 !important;
+    background-color: #f0fdf4 !important;
+}
+
+.upload-zone i {
+    transition: transform 0.2s;
+}
+
+.upload-zone:hover i {
+    transform: translateY(-5px);
+}
+
+/* --- Списък с прикачени файлове --- */
+.attached-file-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: #f1f5f9;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+}
+
+.attached-file-item .remove-file {
+    cursor: pointer;
+    color: #94a3b8;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.attached-file-item .remove-file:hover {
+    color: #dc2626;
+}
+
+/* --- Focus състояния --- */
+.form-select:focus,
+.form-control:focus {
+    border-color: #154d29;
+    box-shadow: 0 0 0 0.25rem rgba(21, 77, 41, 0.1);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .rating-star {
+        font-size: 1.5rem;
+    }
+
+    .d-flex.justify-content-between {
+        flex-direction: column-reverse;
+        gap: 1rem;
+    }
+
+    .d-flex.justify-content-between button {
+        width: 100%;
+    }
+}

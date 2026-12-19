@@ -1,0 +1,29 @@
+/* =========================================
+   Layout за страницата "Рецензия за работник"
+   ========================================= */
+
+#page-layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.review-employee-container {
+    flex: 1;
+    min-width: 0;
+    padding: 2rem;
+    background-color: #f8fafc;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+}
+
+#reviewEmployeeForm-placeholder {
+    width: 100%;
+    max-width: 800px;
+}
+
+@media (max-width: 768px) {
+    .review-employee-container {
+        padding: 1rem;
+    }
+}

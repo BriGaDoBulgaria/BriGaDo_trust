@@ -1,0 +1,212 @@
+/* =========================================
+   Стилове за таблицата с работни места
+   ========================================= */
+
+.workplaces-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+}
+
+.workplaces-header {
+    flex-shrink: 0;
+    padding: 1.5rem 2rem;
+    background: #fff;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.workplaces-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 2rem;
+}
+
+.workplaces-table {
+    width: 100% !important;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.workplaces-table th {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    padding: 1rem 1.5rem;
+    background: #f8fafc;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.workplaces-table td {
+    padding: 1rem 1.5rem;
+    vertical-align: middle;
+    color: #334155;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Позиция */
+.workplace-title {
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 2px;
+}
+
+.workplace-department {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Заплата */
+.workplace-salary {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: #154d29;
+}
+
+/* Бройки свободни / общо */
+.workplace-openings {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.workplace-openings-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.workplace-openings-badge.has-openings {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.workplace-openings-badge.full {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* Статус чипове */
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.status-chip:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.status-free {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.status-occupied {
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}
+
+.status-inactive {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* Бутони за действия */
+.workplace-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.workplace-action-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.workplace-action-btn:hover {
+    background: #f8fafc;
+    color: #154d29;
+    border-color: #154d29;
+}
+
+.workplace-action-btn.delete:hover {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #dc2626;
+}
+
+/* Модал */
+.workplace-modal {
+    border-radius: 16px;
+    border: none;
+}
+
+.form-select:focus,
+.form-control:focus {
+    border-color: #154d29;
+    box-shadow: 0 0 0 0.25rem rgba(21, 77, 41, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .workplaces-header {
+        padding: 1rem;
+    }
+
+    .workplaces-body {
+        padding: 0.5rem 1rem;
+    }
+
+    .workplaces-table th,
+    .workplaces-table td {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .workplace-department {
+        display: none;
+    }
+
+    .status-chip {
+        padding: 4px 12px;
+        font-size: 0.75rem;
+    }
+
+    .workplace-action-btn {
+        width: 30px;
+        height: 30px;
+    }
+}

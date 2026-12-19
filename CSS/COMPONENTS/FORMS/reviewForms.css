@@ -1,0 +1,80 @@
+/* =========================================
+   Стилове за формата за рецензия
+   ========================================= */
+
+.review-form-card {
+    background: #fff;
+
+}
+
+/* Upload Zone Styling */
+.upload-zone {
+    border-style: dashed !important;
+    border-color: #cbd5e1 !important;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+    border-color: #154d29 !important;
+    background-color: #f0fdf4 !important;
+}
+
+.upload-zone i {
+    transition: transform 0.2s;
+}
+
+.upload-zone:hover i {
+    transform: translateY(-5px);
+}
+
+/* Attached Files List */
+.attached-file-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: #f1f5f9;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+}
+
+.attached-file-item .remove-file {
+    cursor: pointer;
+    color: #94a3b8;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.attached-file-item .remove-file:hover {
+    color: #dc2626;
+}
+
+/* Form Focus States */
+.form-select:focus,
+.form-control:focus {
+    border-color: #154d29;
+    box-shadow: 0 0 0 0.25rem rgba(21, 77, 41, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .review-page-container {
+        padding: 1rem;
+    }
+
+    .d-flex.justify-content-between {
+        flex-direction: column-reverse;
+        gap: 1rem;
+    }
+
+    .d-flex.justify-content-between button {
+        width: 100%;
+    }
+
+}

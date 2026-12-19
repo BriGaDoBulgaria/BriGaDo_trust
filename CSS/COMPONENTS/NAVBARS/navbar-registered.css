@@ -83,6 +83,36 @@
     border: 2px solid white;
 }
 
+/* Меню (общи функции) */
+.nav-menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #154d29 !important;
+    padding: 8px 12px !important;
+    margin: 0 5px;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+
+.nav-menu-toggle::after {
+    display: none;
+}
+
+.nav-menu-toggle:hover {
+    background: rgba(21, 77, 41, 0.08);
+}
+
+.nav-menu-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #154d29;
+}
+
+.navbar .dropdown-item i {
+    color: #154d29;
+}
+
 /* Профил */
 .nav-profile {
     display: flex;
@@ -204,6 +234,10 @@
     
     .nav-profile {
         margin-left: 0;
+    }
+
+    .nav-menu-label {
+        display: none;
     }
 }
 

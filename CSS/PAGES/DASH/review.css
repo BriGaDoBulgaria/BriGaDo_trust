@@ -1,0 +1,94 @@
+/* =========================================
+   Layout за страницата Рецензия
+   ========================================= */
+
+#page-layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.review-page-container {
+    flex: 1;
+    min-width: 0;
+    padding: 2rem;
+    background-color: #f8fafc;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+}
+
+/* Центрираме формата и ограничаваме ширината за четимост */
+#reviewForm-placeholder {
+    width: 100%;
+    max-width: 800px;
+}
+
+/* =========================================
+   Обща страница за рецензия (COMMON/REVIEWS.html)
+   ========================================= */
+
+.review-common-wrapper {
+    width: 100%;
+    max-width: 800px;
+}
+
+/* Превключвател между двата вида рецензия */
+.review-type-switcher {
+    display: flex;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 14px;
+    padding: 6px;
+}
+
+.review-type-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.review-type-tab:hover {
+    color: #154d29;
+    background: rgba(21, 77, 41, 0.06);
+}
+
+.review-type-tab.active {
+    background: #154d29;
+    color: #fff;
+}
+
+/* Панели */
+.review-pane {
+    display: none;
+}
+
+.review-pane.active {
+    display: block;
+}
+
+#reviewEmployeeForm-placeholder {
+    width: 100%;
+    max-width: 800px;
+}
+
+@media (max-width: 600px) {
+    .review-type-switcher {
+        flex-direction: column;
+    }
+    .review-type-tab {
+        font-size: 0.82rem;
+        padding: 10px;
+    }
+}

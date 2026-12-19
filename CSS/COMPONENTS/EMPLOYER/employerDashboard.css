@@ -1,0 +1,312 @@
+/* =========================================
+   Стилове за Dashboard на работодателя
+   ========================================= */
+
+/* --- Header --- */
+.emp-dash-header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px 24px;
+}
+
+/* --- Статистически карти --- */
+.emp-stat-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.emp-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.emp-stat-card:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+
+.emp-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #e6f2eb;
+    color: #154d29;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.emp-stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #154d29;
+    line-height: 1.1;
+}
+
+.emp-stat-label {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.emp-stat-sub {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+/* --- Панели --- */
+.emp-panel {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.emp-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.emp-panel-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #154d29;
+}
+
+.emp-panel-badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #e6f2eb;
+    color: #154d29;
+}
+
+.emp-panel-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #154d29;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.emp-panel-link:hover {
+    text-decoration: underline;
+}
+
+/* --- График --- */
+.emp-panel-chart {
+    grid-column: span 2;
+}
+
+.emp-chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 260px;
+}
+
+#EmployerTrustScoreChart {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* --- Последни рецензии --- */
+.emp-reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 330px;
+    overflow-y: auto;
+}
+
+.emp-review-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #f1f5f9;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.emp-review-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #154d29;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.emp-review-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.emp-review-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.emp-review-name {
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 0.9rem;
+}
+
+.emp-review-date {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+.emp-review-reason {
+    font-size: 0.82rem;
+    color: #475569;
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.emp-review-type {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+.emp-review-type.type-positive { background: #dcfce7; color: #166534; }
+.emp-review-type.type-negative { background: #fee2e2; color: #991b1b; }
+.emp-review-type.type-correction { background: #fef3c7; color: #92400e; }
+.emp-review-type.type-suggestion { background: #dbeafe; color: #1e40af; }
+
+.emp-review-stars {
+    color: #f59e0b;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+/* --- Статус листи --- */
+.emp-workplace-status-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.emp-status-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.emp-status-row-label {
+    flex: 1;
+    font-size: 0.88rem;
+    color: #334155;
+    font-weight: 500;
+}
+
+.emp-status-row-count {
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #0f172a;
+    min-width: 24px;
+    text-align: right;
+}
+
+.emp-status-bar {
+    width: 100%;
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.emp-status-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+.emp-status-bar-fill.free { background: #16a34a; }
+.emp-status-bar-fill.occupied { background: #3b82f6; }
+.emp-status-bar-fill.inactive { background: #ef4444; }
+.emp-status-bar-fill.active { background: #16a34a; }
+.emp-status-bar-fill.terminated { background: #ef4444; }
+
+.emp-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.emp-status-badge.free { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.emp-status-badge.occupied { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+.emp-status-badge.inactive { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.emp-status-badge.active { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.emp-status-badge.terminated { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* --- Responsive --- */
+@media (max-width: 1200px) {
+    .emp-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .emp-panel-chart {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .emp-stat-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .emp-chart-wrapper {
+        height: 220px;
+    }
+    .emp-dash-header {
+        padding: 16px;
+    }
+    .emp-panel {
+        padding: 16px;
+    }
+}

@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         { selector: '#mainPageStatRow-placeholder', path: '/HTML/COMPONENTS/mainPageStatRow.html' },
 
         // Navbar for signed in users
-        { selector: '#navbar-employee-placeholder', path: '/HTML/COMPONENTS/navbar-registered.html' },
+        { selector: '#navbar-registered-placeholder', path: '/HTML/COMPONENTS/navbar-registered.html' },
         { selector: '#sidebarEmployee-placeholder', path: '/HTML/COMPONENTS/sidebarEmployee.html' },
 
         // Dashboard components
@@ -73,6 +73,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       { selector: '#messagesFolders-placeholder', path: '/HTML/COMPONENTS/MESSAGES/messagesFolders.html' },
       { selector: '#messagesList-placeholder', path: '/HTML/COMPONENTS/MESSAGES/messagesList.html' },
       { selector: '#messageViewer-placeholder', path: '/HTML/COMPONENTS/MESSAGES/messageViewer.html' },
+
+      // Формуляр рецензии
+      { selector: '#reviewForm-placeholder', path: '/HTML/COMPONENTS/FORMS/reviewForm.html' },
+      { selector: '#reviewEmployeeForm-placeholder', path: '/HTML/COMPONENTS/FORMS/reviewEmployeeForm.html' },
+
+      // Работодателска секция
+      { selector: '#employerDashboard-placeholder', path: '/HTML/COMPONENTS/EMPLOYER/employerDashboard.html' },
+      { selector: '#employeesTable-placeholder', path: '/HTML/COMPONENTS/EMPLOYER/employeesTable.html' },
+      { selector: '#workplacesTable-placeholder', path: '/HTML/COMPONENTS/EMPLOYER/workplacesTable.html' },
+      { selector: '#sidebarEmployer-placeholder', path: '/HTML/COMPONENTS/sidebarEmployer.html' },
+
 
         // Регистрация
       { selector: '#regselection-placeholder', path: '/HTML/COMPONENTS/registerSelectionPage.html' },

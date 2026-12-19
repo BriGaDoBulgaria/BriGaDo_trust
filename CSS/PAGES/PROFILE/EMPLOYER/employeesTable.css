@@ -1,0 +1,23 @@
+/* =========================================
+   Layout за страницата Служители
+   ========================================= */
+
+#page-layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.employees-table-container {
+    flex: 1;
+    min-width: 0;
+    height: calc(100vh - 70px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #f8fafc;
+}
+
+#employeesTable-placeholder {
+    flex: 1;
+    overflow: hidden;
+}

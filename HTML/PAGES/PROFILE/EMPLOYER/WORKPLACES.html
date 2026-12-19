@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriGaDo TRUST - Работни места</title>
+
+    <link rel="stylesheet" href="/CSS/PAGES/styles.css">
+    <link rel="stylesheet" href="/CSS/PAGES/PROFILE/EMPLOYER/workplaces.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/NAVBARS/navbar-registered.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/NAVBARS/sidebar-registered.css">
+    <link rel="stylesheet" href="/CSS/COMPONENTS/EMPLOYER/workplacesTable.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div id="navbar-registered-placeholder"></div>
+
+    <div id="page-layout">
+        <div id="sidebarEmployer-placeholder"></div>
+
+        <div id="mainSection" class="workplaces-container">
+            <div id="workplacesTable-placeholder"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/JS/UTIL/components.js"></script>
+    <script src="/JS/FRONTEND/COMPONENTS/workplacesTableComponent.js"></script>
+
+    <script>
+        setTimeout(() => {
+            if (typeof WorkplacesTableComponent !== 'undefined') {
+                window.WorkplacesTable = new WorkplacesTableComponent();
+                window.WorkplacesTable.init();
+                console.log('[WorkplacesTable] Компонентът е създаден.');
+            } else {
+                console.error('[WorkplacesTable] Класът не е намерен.');
+            }
+        }, 100);
+    </script>
+</body>
+</html>

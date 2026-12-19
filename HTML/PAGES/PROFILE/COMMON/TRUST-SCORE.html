@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BriGaDo TRUST - Моите договори</title>
+    <title>BriGaDo TRUST - Оценки и Trust Score</title></title>
 
     <!-- Основни стилове -->
     <link rel="stylesheet" href="/CSS/PAGES/styles.css">
@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/criteriaScores.css">
     <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/recentRatings.css">
 
-    <!-- НОВО: Стилове за промените в Trust Score -->
+    <!-- Стилове за промените в Trust Score -->
     <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/trustScoreChanges.css">
     <link rel="stylesheet" href="/CSS/COMPONENTS/DASH/trustScoreChangesOverlay.css">
 
@@ -30,23 +30,23 @@
 </head>
 <body>
     <!-- Навбар -->
-    <div id="navbar-employee-placeholder"></div>
+    <div id="navbar-registered-placeholder"></div>
 
     <div id="page-layout">
-        <!-- Sidebar -->
-        <div id="sidebarEmployee-placeholder"></div>
+        <!-- Sidebar (зарежда се според ролята) -->
+        <div id="sidebar-placeholder"></div>
 
         <div id="mainSection">
             <div id="dashboard-trustScore-placeholder"></div>
             <div id="criteriaScores-placeholder"></div>
             <div id="recentRatings-placeholder"></div>
 
-            <!-- НОВО: Пълна ширина таблица с промени -->
+            <!-- Пълна ширина таблица с промени -->
             <div id="trustScoreChanges-placeholder" class="full-width-grid-item"></div>
         </div>
     </div>
 
-    <!-- НОВО: Overlay placeholder (извън layout-a) -->
+    <!-- Overlay placeholder (извън layout-a) -->
     <div id="trustScoreChangesOverlay-placeholder"></div>
 
     <!-- Bootstrap JS -->
@@ -54,8 +54,9 @@
 
     <!-- Component Loader -->
     <script src="/JS/UTIL/components.js"></script>
+    <script src="/JS/UTIL/roleHelper.js"></script>
 
-    <!-- НОВО: JS файлове за новите компоненти -->
+    <!-- JS файлове за компонентите -->
     <script src="/JS/FRONTEND/COMPONENTS/trustScoreChanges.js"></script>
     <script src="/JS/FRONTEND/COMPONENTS/trustScoreChangesOverlay.js"></script>
 
